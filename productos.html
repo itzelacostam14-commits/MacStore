@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MacStore - Productos</title>
+
+<style>
+:root{
+ --fondo:#0d1220;
+ --caja:#151d33;
+ --texto:#ffffff;
+ --gris:#b8bfd0;
+ --azul:#3b82f6;
+ --azul2:#1d4ed8;
+ --boton:#2e4a7a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Arial, sans-serif;
+ background:var(--fondo);
+ color:var(--texto);
+ padding:20px;
+}
+
+nav{
+ display:flex;
+ gap:20px;
+ justify-content:center;
+ margin-bottom:35px;
+}
+
+nav a{
+ text-decoration:none;
+ color:white;
+ background:#1a2440;
+ padding:10px 18px;
+ border-radius:10px;
+ font-weight:bold;
+ transition:0.3s;
+}
+
+nav a:hover{
+ background:#243157;
+ transform:scale(1.05);
+}
+
+.productos{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+ max-width:1100px;
+ margin:0 auto;
+}
+
+.card{
+ background:var(--caja);
+ border-radius:18px;
+ padding:18px;
+ text-align:center;
+ transition:0.3s;
+ box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+ transform:scale(1.05);
+}
+
+.card img{
+ width:100%; 
+ height:200px;
+ object-fit:cover;
+ border-radius:15px;
+}
+
+.card h3{margin-top:12px;font-size:1.25rem}
+.card p{color:var(--gris);margin-top:5px}
+
+.precio{
+ margin-top:5px;
+ font-size:1.1rem;
+ font-weight:bold;
+}
+
+.add{
+ margin-top:12px;
+ padding:10px 20px;
+ background:var(--boton);
+ color:white;
+ border:none;
+ border-radius:12px;
+ cursor:pointer;
+ transition:0.3s;
+ font-weight:bold;
+}
+
+.add:hover{
+ background:var(--azul2);
+ transform:scale(1.1);
+}
+
+@media(max-width:800px){
+ .productos{grid-template-columns:1fr}
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 18px 0;
+    background: #1a2440;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    animation: fadeIn 0.9s ease-in-out;
+}
+.header h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>MacStore</h1>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="descuentos.html">Descuentos</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="micuenta.html">Mi Cuenta</a>
+    <a href="ayuda.html">Ayuda</a>
+</nav>
+
+<section class="productos">
+
+    <div class="card">
+        <img src="https://images.indianexpress.com/2024/04/Apple-Watch-Series-10.jpg">
+        <h3>Apple Watch Series 10</h3>
+        <p>Salud y rendimiento en tu muñeca.</p>
+        <div class="precio">$4,500</div>
+        <button class="add" onclick="addToCart('Apple Watch Series 10', 4500)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://i.blogs.es/d775c3/render-iphone-17/840_560.jpeg">
+        <h3>iPhone 17</h3>
+        <p>Potencia avanzada con diseño Premium.</p>
+        <div class="precio">$30,000</div>
+        <button class="add" onclick="addToCart('iPhone 17', 30000)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://www.apple.com/v/macbook-pro/at/images/overview/welcome/hero_endframe__e4ls9pihykya_xlarge.jpg">
+        <h3>MacBook Pro 2025</h3>
+        <p>Computadora profesional para todo.</p>
+        <div class="precio">$25,000</div>
+        <button class="add" onclick="addToCart('MacBook Pro 2025', 25000)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/ipad-pro-13-select-wifi-spaceblack-202405?wid=940&hei=1112&fmt=png-alpha&.v=1713354665939">
+        <h3>iPad Pro M4</h3>
+        <p>Pantalla ProMotion y chip M4.</p>
+        <div class="precio">$25,000</div>
+        <button class="add" onclick="addToCart('iPad Pro M4', 25000)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://en.shiftdelete.net/wp-content/uploads/2023/06/Apple-Vision-Pro-is-very-expensive-However-the-reason-is-not-what-you-think-1.webp">
+        <h3>Apple Vision Pro</h3>
+        <p>Realidad mixta de siguiente generación.</p>
+        <div class="precio">$35,000</div>
+        <button class="add" onclick="addToCart('Apple Vision Pro', 35000)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1628329567705-f8f7150c3cff?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWlycG9kcyUyMG1heHxlbnwwfHwwfHx8MA%3D%3D">
+        <h3>AirPods Max</h3>
+        <p>Audio espacial premium.</p>
+        <div class="precio">$5,999</div>
+        <button class="add" onclick="addToCart('AirPods Max', 5999)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/magic-keyboard-usb-c-us.png">
+        <h3>Teclado Apple Magic Keyboard</h3>
+        <p>Precisión y comodidad en cada tecla.</p>
+        <div class="precio">$520</div>
+        <button class="add" onclick="addToCart('Magic Keyboard', 120)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/51Y-Dulc3bL._AC_SL1024_.jpg">
+        <h3>Apple TV 4K</h3>
+        <p>Entretenimiento en alta definición.</p>
+        <div class="precio">$18,000</div>
+        <button class="add" onclick="addToCart('Apple TV 4K', 18000)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDFlVOq-1QCiJDkTaOvyJpz5JD-IpZJTA9sA&s">
+        <h3>Apple HomePod Mini</h3>
+        <p>Control inteligente para tu hogar.</p>
+        <div class="precio">$999</div>
+        <button class="add" onclick="addToCart('HomePod Mini', 999)">Agregar al carrito</button>
+    </div>
+
+</section>
+
+<script>
+function addToCart(nombre, precio) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.push({ nombre, precio });
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Producto agregado");
+}
+</script>
+
+</body>
+</html>

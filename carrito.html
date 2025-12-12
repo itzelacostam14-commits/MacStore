@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carrito</title>
+
+<style>
+body{
+ font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+ background:#070b1a;
+ color:white;
+ padding:30px;
+}
+
+h1{
+ text-align:center;
+ font-size:2.4rem;
+ margin-bottom:30px;
+}
+
+.producto{
+ background:#111729;
+ padding:15px;
+ border-radius:15px;
+ margin-bottom:15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.btn-eliminar{
+ background:#ef4444;
+ border:none;
+ padding:10px 15px;
+ color:white;
+ border-radius:10px;
+ cursor:pointer;
+ transition:.3s;
+}
+.btn-eliminar:hover{
+ background:#b91c1c;
+}
+
+.total{
+ font-size:1.5rem;
+ margin-top:25px;
+ text-align:center;
+ font-weight:700;
+}
+
+.btn{
+ display:inline-block;
+ margin-top:10px;
+ padding:12px 20px;
+ background:#3b82f6;
+ color:white;
+ text-decoration:none;
+ border-radius:12px;
+ font-size:1.1rem;
+ transition:.3s;
+}
+.btn:hover{
+ background:#1d4ed8;
+ transform:scale(1.05);
+}
+
+.btn-red{
+ background:#dc2626;
+}
+.btn-red:hover{
+ background:#991b1b;
+}
+
+.botones{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Tu Carrito</h1>
+
+<div id="lista"></div>
+<p class="total" id="total"></p>
+
+<a href="productos.html" class="btn">⬅ Regresar</a>
+
+<div class="botones">
+    <button class="btn btn-red" onclick="vaciarCarrito()">Vaciar Carrito</button>
+    <button class="btn" onclick="finalizarCompra()">Finalizar Compra</button>
+</div>
+
+<script>
+function cargarCarrito() {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let lista = document.getElementById("lista");
+    let total = 0;
+
+    lista.innerHTML = "";
+
+    carrito.forEach((item, index) => {
+        total += item.precio;
+
+        lista.innerHTML += `
+            <div class="producto">
+                <div>
+                    <strong>${item.nombre}</strong><br>
+                    Precio: $${item.precio}
+                </div>
+                <button class="btn-eliminar" onclick="eliminar(${index})">Eliminar</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerHTML = "Total: $" + total;
+}
+
+function eliminar(index) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.splice(index, 1);
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    cargarCarrito();
+}
+
+function vaciarCarrito() {
+    if(confirm("¿Deseas vaciar el carrito?")){
+        localStorage.removeItem("carrito");
+        cargarCarrito();
+    }
+}
+
+function finalizarCompra() {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    if(carrito.length === 0){
+        alert("El carrito está vacío 😢");
+        return;
+    }
+
+    localStorage.setItem("ticket", JSON.stringify(carrito));
+
+    window.location.href = "ticket.html";
+}
+
+cargarCarrito();
+</script>
+
+</body>
+</html>

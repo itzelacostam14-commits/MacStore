@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descuentos — MacStore</title>
+
+<style>
+:root{
+  --bg:#070b1a;
+  --card:#0f1629;
+  --text:#ffffff;
+  --muted:#c2c8d6;
+  --accent:#3b82f6;
+  --accent-hover:#1d4ed8;
+  --radius:18px;
+}
+
+body{
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+  background:var(--bg);
+  color:var(--text);
+  padding:20px;
+}
+
+.btn-regresar{
+  display:inline-block;
+  margin:10px auto 25px;
+  padding:12px 20px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+  border-radius:12px;
+  transition:.3s;
+  text-align:center;
+}
+
+.btn-regresar:hover{
+  background:var(--accent-hover);
+  transform:scale(1.05);
+}
+
+h1{
+  text-align:center;
+  margin-bottom:15px;
+  font-size:2rem;
+  letter-spacing:1px;
+}
+
+.descuentos{
+  margin-top:20px;
+}
+
+.contenedor-descuentos{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.tarjeta{
+  background:var(--card);
+  width:300px;
+  padding:18px;
+  border-radius:var(--radius);
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+  text-align:center;
+  transition:0.3s;
+}
+
+.tarjeta:hover{
+  transform:translateY(-6px);
+}
+
+.tarjeta img{
+  width:100%;
+  border-radius:12px;
+}
+
+h3{
+  margin-top:14px;
+  font-size:1.25rem;
+}
+
+.precio{
+  margin:14px 0;
+  font-size:1.1rem;
+}
+
+.precio .antes{
+  text-decoration:line-through;
+  color:#888;
+  margin-right:10px;
+}
+
+.precio .ahora{
+  color:var(--accent);
+  font-weight:bold;
+}
+
+button{
+  padding:10px 18px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:var(--accent-hover);
+}
+</style>
+</head>
+
+<body>
+
+<a href="productos.html" class="btn-regresar">⟵ Regresar a Productos</a>
+
+<h1>Descuentos Especiales</h1>
+<h1>Aprovecha nuestras ofertas limitadas</h1>
+
+<section class="descuentos">
+
+    <div class="contenedor-descuentos">
+
+      <div class="tarjeta">
+            <img src="https://www.apple.com/newsroom/images/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/article/Apple-iPhone-15-lineup-AirPods-Pro-2nd-generation-USB-C-connection-230912_big.jpg.large.jpg">
+            <h3>Iphone 15 + AirPods Pro</h3>
+            <p class="precio">
+                <span class="antes">$25,498</span>
+                <span class="ahora">$22,498</span>
+            </p>
+            <button onclick="addToCart('Iphone 15 + AirPods Pro', 22498)">Agregar al carrito</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://www.apple.com/newsroom/images/product/mac/standard/Apple-WWDC22-MacBook-Air-iPhone-13-Continuity-220606_big.jpg.large.jpg">
+            <h3>MacBook Air M2 + iPhone 15</h3>
+            <p class="precio">
+                <span class="antes">$44,998</span>
+                <span class="ahora">$40,000</span>
+            </p>
+            <button onclick="addToCart('MacBook Air M2 + iPhone 15', 40000)">Agregar al carrito</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://alegushop.com/cdn/shop/files/airpods_a0f41ecd-3713-4ba3-a9b4-211a5e727304.jpg?v=1683923908">
+            <h3>Apple Watch + AirPods Pro</h3>
+            <p class="precio">
+                <span class="antes">$9,999</span>
+                <span class="ahora">$8,499</span>
+            </p>
+            <button onclick="addToCart('Apple Watch + AirPods Pro', 8499)">Agregar al carrito</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://www.achemex.com/cdn/shop/products/41KDf74m2uL.jpg?v=1687377414">
+            <h3>iPad 10ª Generación</h3>
+            <p class="precio">
+                <span class="antes">$12,999</span>
+                <span class="ahora">$10,999</span>
+            </p>
+            <button onclick="addToCart('iPad 10ª Generación', 10999)">Agregar al carrito</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://www.costco.com.mx/medias/sys_master/products/h37/ha5/275713268842526.jpg">
+            <h3>Apple Watch SE</h3>
+            <p class="precio">
+                <span class="antes">$6,999</span>
+                <span class="ahora">$5,499</span>
+            </p>
+            <button onclick="addToCart('Apple Watch SE', 5499)">Agregar al carrito</button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://clevercel.mx/cdn/shop/files/Portadas_iPhone14ProMax.webp?v=1757091327&width=1214">
+            <h3>iPhone 14</h3>
+            <p class="precio">
+                <span class="antes">$21,999</span>
+                <span class="ahora">$18,999</span>
+            </p>
+            <button onclick="addToCart('iPhone 14', 18999)">Agregar al carrito</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function addToCart(nombre, precio) {
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    carrito.push({ nombre, precio });
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    alert("Producto agregado al carrito");
+}
+</script>
+
+</body>
+</html>

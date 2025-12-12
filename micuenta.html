@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Cuenta — MacStore</title>
+
+<style>
+:root{
+  --bg:#070b1a;
+  --card:#0f1629;
+  --text:#ffffff;
+  --muted:#c2c8d6;
+  --accent:#3b82f6;
+  --accent2:#1d4ed8;
+  --radius:18px;
+}
+
+body{
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+  background:var(--bg);
+  color:var(--text);
+  padding:20px;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-bottom:30px;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  background:#1a2440;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav a:hover{
+  background:#243157;
+  transform:scale(1.05);
+}
+
+h1{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:2.2rem;
+}
+
+.container{
+  max-width:850px;
+  margin:0 auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+.card{
+  background:#111729;
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:15px;
+}
+
+#perfilPreview{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:10px;
+  border:3px solid var(--accent);
+}
+
+label{
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-top:5px;
+  margin-bottom:12px;
+  background:#0c1322;
+  color:white;
+}
+
+.btn{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:1rem;
+  transition:.3s;
+  margin-top:10px;
+}
+
+.btn:hover{
+  background:var(--accent2);
+  transform:scale(1.03);
+}
+
+#back{
+  background:#2d3748;
+}
+
+#back:hover{
+  background:#4a5568;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mi Cuenta</h1>
+
+<div class="container">
+
+  <div class="card">
+
+    <center>
+      <img id="perfilPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+      <br>
+      <input type="file" id="perfilFoto" accept="image/*">
+    </center>
+
+    <label>Nombre</label>
+    <input id="nombre">
+
+    <label>Correo</label>
+    <input id="correo">
+
+    <label>Teléfono</label>
+    <input id="telefono">
+
+    <label>Dirección</label>
+    <input id="direccion">
+
+    <label>Miembro desde</label>
+    <input id="registro">
+
+  </div>
+
+  <button class="btn" onclick="guardarCuenta()">Guardar Cambios</button>
+  <button class="btn" id="back" onclick="window.location.href='productos.html'">Regresar</button>
+
+</div>
+
+<script>
+
+window.onload = function(){
+    const datos = JSON.parse(localStorage.getItem("micuenta"));
+    const foto = localStorage.getItem("fotoPerfil");
+
+    if(datos){
+        document.getElementById("nombre").value = datos.nombre;
+        document.getElementById("correo").value = datos.correo;
+        document.getElementById("telefono").value = datos.telefono;
+        document.getElementById("direccion").value = datos.direccion;
+        document.getElementById("registro").value = datos.registro;
+    }
+
+    if(foto){
+        document.getElementById("perfilPreview").src = foto;
+    }
+};
+
+function guardarCuenta(){
+    const datos = {
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        telefono: document.getElementById("telefono").value,
+        direccion: document.getElementById("direccion").value,
+        registro: document.getElementById("registro").value
+    };
+
+    localStorage.setItem("micuenta", JSON.stringify(datos));
+    alert("Datos guardados ✔");
+}
+
+document.getElementById("perfilFoto").addEventListener("change", function(e){
+    const archivo = e.target.files[0];
+    const lector = new FileReader();
+
+    lector.onload = function(){
+        localStorage.setItem("fotoPerfil", lector.result);
+        document.getElementById("perfilPreview").src = lector.result;
+    }
+
+    lector.readAsDataURL(archivo);
+});
+
+</script>
+
+</body>
+</html>

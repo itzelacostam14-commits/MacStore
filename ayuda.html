@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda — MacStore</title>
+
+<style>
+:root{
+  --bg:#070b1a;
+  --card:#0f1629;
+  --text:#ffffff;
+  --muted:#c2c8d6;
+  --accent:#3b82f6;
+  --accent-hover:#1d4ed8;
+  --radius:18px;
+}
+
+body{
+  font-family:-apple-system, BlinkMacSystemFont,'Segoe UI',Roboto;
+  background:var(--bg);
+  color:var(--text);
+  margin:0;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:2.4rem;
+  letter-spacing:1px;
+}
+
+.contenedor-ayuda{
+  max-width:750px;
+  margin:0 auto;
+  background:var(--card);
+  padding:30px;
+  border-radius:var(--radius);
+  box-shadow:0 8px 25px rgba(0,0,0,0.35);
+  text-align:center;
+}
+
+.contenedor-ayuda h4{
+  font-size:1.3rem;
+  margin:15px 0;
+  color:var(--muted);
+}
+
+.boton-regresar{
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 22px;
+  background:var(--accent);
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:1.1rem;
+  font-weight:bold;
+  transition:0.3s ease;
+}
+
+.boton-regresar:hover{
+  background:var(--accent-hover);
+  transform:scale(1.05);
+}
+</style>
+
+</head>
+<body>
+
+<h1>Ayuda al Usuario</h1>
+
+<div class="contenedor-ayuda">
+  <h4>Los envíos llegan de <b>4–6 días hábiles</b> dentro del país.</h4>
+  <h4>Los envíos llegan de <b>1–2 semanas</b> fuera del país.</h4>
+  <h4>Atención al cliente: <b>899 123 4567</b></h4>
+
+  <button class="boton-regresar" onclick="window.location.href='productos.html'">
+    ⟵ Regresar a Productos
+  </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket de Compra</title>
+
+<style>
+body{
+ background:#070b1a;
+ color:white;
+ font-family:Arial, sans-serif;
+ padding:20px;
+}
+
+.contenedor{
+ background:#111729;
+ padding:25px;
+ max-width:500px;
+ margin:0 auto;
+ border-radius:15px;
+}
+
+h1{
+ text-align:center;
+ margin-bottom:20px;
+}
+
+.item{
+ padding:10px 0;
+ border-bottom:1px solid #333;
+}
+
+.total{
+ margin-top:20px;
+ font-size:1.4rem;
+ text-align:center;
+ font-weight:bold;
+}
+
+.btn{
+ display:block;
+ margin-top:25px;
+ background:#3b82f6;
+ padding:12px;
+ text-align:center;
+ border-radius:12px;
+ text-decoration:none;
+ color:white;
+}
+.btn:hover{
+ background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+  <h1>Ticket de compra</h1>
+
+  <div id="datosCuenta"></div>
+
+  <div id="lista"></div>
+
+  <p class="total" id="total"></p>
+
+  <a href="productos.html" class="btn">Regresar a productos</a>
+</div>
+
+<script>
+function cargarTicket(){
+    let ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+    let cuenta = JSON.parse(localStorage.getItem("micuenta")) || {};
+
+    let lista = document.getElementById("lista");
+    let datos = document.getElementById("datosCuenta");
+    let total = 0;
+
+    datos.innerHTML = `
+      <p><strong>Cliente:</strong> ${cuenta.nombre || "No registrado"}</p>
+      <p><strong>Correo:</strong> ${cuenta.correo || "—"}</p>
+      <p><strong>Dirección:</strong> ${cuenta.direccion || "—"}</p>
+      <hr><br>
+    `;
+
+    ticket.forEach(item => {
+        total += item.precio;
+        lista.innerHTML += `
+          <div class="item">
+            ${item.nombre} — $${item.precio}
+          </div>
+        `;
+    });
+
+    document.getElementById("total").innerHTML = "Total: $" + total;
+}
+
+cargarTicket();
+</script>
+
+</body>
+</html>
